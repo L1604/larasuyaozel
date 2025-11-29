@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Larasu'ya Özel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffd1dc 0%, #fff0f5 100%);
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Konfeti Efekti İçin */
+        .heart {
+            position: absolute;
+            color: #ff6b81;
+            opacity: 0;
+            animation: fall linear forwards;
+            font-size: 20px;
+            z-index: -1;
+        }
+
+        /* Popup Kutusu */
+        .popup-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 135, 0.3);
+            border: 2px solid #ffb7c5;
+            max-width: 90%;
+            width: 400px;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        h1, h2 {
+            color: #d63384;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #ff6b81;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #ff4757;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #555;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d6d6d6;
+        }
+
+        .error-msg {
+            color: red;
+            font-size: 14px;
+            margin-top: 15px;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        /* Şiir Alanı */
+        #final-poem {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .poem-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: #333;
+            line-height: 1.8;
+            white-space: pre-wrap; /* Şiir formatını korur */
+            text-align: center;
+            padding-bottom: 50px;
+        }
+
+        .acrostic-highlight {
+            color: #d63384;
+            font-weight: bold;
+            font-size: 28px;
+        }
+
+        /* Animasyonlar */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gizleme class'ı */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="step-1" class="popup-container">
+        <h1>Merhaba...</h1>
+        <p>Larasu Hanım sizi çok seven biri var burada.</p>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="goToStep2()">Devam Et</button>
+        </div>
+    </div>
+
+    <div id="step-2" class="popup-container hidden">
+        <h2>Bir Sürpriz Var</h2>
+        <p>Seni çok seven kişi senin için bir şeyler yazdı, görmek ister misin?</p>
+        <div class="btn-group">
+            <button class="btn-primary" onclick="showPoem()">Evet</button>
+            <button class="btn-secondary" onclick="rejectOffer()">Hayır</button>
+        </div>
+        <p id="error-text" class="error-msg">İsteğiniz yerine getirilemiyor, lütfen diğer seçeneği seçiniz.</p>
+    </div>
+
+    <div id="final-poem">
+        <h1>Larasu'ya...</h1>
+        <div class="poem-text fade-in">
+<span class="acrostic-highlight">L</span>arasu biliyorum ki yoruldun
+<span class="acrostic-highlight">A</span>nd içerim ki ben de yoruldum
+<span class="acrostic-highlight">R</span>ahat etmek bir günah gibi biz böyleyken
+<span class="acrostic-highlight">A</span>dmir olmak neye yarar larasızlık hapsindeyken
+<span class="acrostic-highlight">S</span>on bulsun artık bu karanlık
+<span class="acrostic-highlight">U</span>mudum var hala aşklık
+
+<br>
+
+<span class="acrostic-highlight">S</span>eni sevdim çok her yerde
+<span class="acrostic-highlight">E</span>vde, dışarda, Bari’de, Paris’te
+<span class="acrostic-highlight">V</span>e isterim ki gözlerin bakmasın yere
+<span class="acrostic-highlight">İ</span>stedim gözlerime bakmanı sevgiyle kaç kere
+<span class="acrostic-highlight">L</span>ayığız biz aşkla ilgili her güzel şeye
+<span class="acrostic-highlight">İ</span>nancım var seninle güzel bir geleceğe
+<span class="acrostic-highlight">Y</span>andım, kül oldum haykırdım göklere
+<span class="acrostic-highlight">O</span>nu istiyorum sadece ve sadece
+<span class="acrostic-highlight">R</span>ahatı bulacağız sevgide
+<span class="acrostic-highlight">S</span>en istedin böyle olmasını deme
+<span class="acrostic-highlight">U</span>n ufak olsam da istemezdim bunu hiçbir kere
+<span class="acrostic-highlight">N</span>e söylesem, ne anlatsam az ama <strong>SEVİLİYORSUN LARASU</strong>
+        </div>
+    </div>
+
+    <script>
+        function goToStep2() {
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').classList.remove('hidden');
+            createHearts();
+        }
+
+        function rejectOffer() {
+            const errorText = document.getElementById('error-text');
+            errorText.style.display = 'block';
+            
+            // "Hayır" butonunu biraz sallar
+            const btn = document.querySelector('.btn-secondary');
+            btn.style.animation = "shake 0.3s";
+            setTimeout(() => { btn.style.animation = "none"; }, 300);
+        }
+
+        function showPoem() {
+            document.getElementById('step-2').style.display = 'none';
+            const poemContainer = document.getElementById('final-poem');
+            poemContainer.style.display = 'block';
+            
+            // Arka plana daha çok kalp ekle
+            setInterval(createHeart, 300);
+        }
+
+        // Arka plan kalp animasyonu
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 20 + 10 + "px";
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        function createHearts() {
+            for(let i=0; i<10; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
